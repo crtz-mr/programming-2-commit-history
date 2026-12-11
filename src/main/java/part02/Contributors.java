@@ -1,9 +1,13 @@
 package part02;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 
-public class Contributors {
+import part01.CommitIds;
+
+public class Contributors extends CommitIds {
 
     /**
      * Returns the contributors from the given commit log. See the previous exercise
@@ -24,13 +28,29 @@ public class Contributors {
     public Collection<String> getContributors(String commitLog) {
         // Like in the previous exercise, you need to return an instance of some class
         // that implements the Collection interface. The choice is yours.
-        return null;
+
+        Collection<String> contributors = new ArrayList<>();
+
+        String[] stringcollection = commitLog.split("\\n\\s*\\n");
+
+        for (String string : stringcollection) {
+
+            String[] words = string.split("\\s+");
+
+            if (words.length > 3 && words[2].equals("by")) {
+                if (!contributors.contains(words[3])) {
+                    contributors.add(words[3]);
+                }
+            }
+        }
+        return contributors;
     }
 
     /**
      * This method groups the commit ids by contributor. The format of the input is
      * the same as in the previous exercises. The output of this method is a map
-     * where the keys are the usernames of the contributors in the log and the values
+     * where the keys are the usernames of the contributors in the log and the
+     * values
      * are collections of commit ids that belong to the specific contributor.
      * The order of the usernames and ids in the returned map is not important.
      *
@@ -48,6 +68,27 @@ public class Contributors {
      * @return a map containing the commit ids grouped by contributor
      */
     public Map<String, Collection<String>> groupCommitIdsByContributors(String commitLog) {
-        return null;
+
+        String[] commitsList = commitLog.split("\\n\\s*\\n");
+
+        Map<String, Collection<String>> commitIdContributors = new HashMap<>();
+
+        for (String commit : commitsList) {
+
+            String[] words = commit.split("\\s+");
+
+            if (words.length > 3 && words[0].equals("Commit") && words[2].equals("by")) {
+                String contributor = words[3];
+
+                if (!commitIdContributors.containsKey(contributor)) {
+                    commitIdContributors.put(contributor, new ArrayList<>());
+                }
+
+                commitIdContributors.get(contributor).add(words[1]);
+            }
+        }
+
+        return commitIdContributors;
+
     }
 }

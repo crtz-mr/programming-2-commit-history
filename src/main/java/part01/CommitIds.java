@@ -1,5 +1,6 @@
 package part01;
 
+import java.util.ArrayList;
 import java.util.Collection;
 
 public class CommitIds {
@@ -38,6 +39,18 @@ public class CommitIds {
          * Note also, that if the given commitLog is empty, you must return an empty
          * collection.
          */
-        return null;
+        Collection<String> strings = new ArrayList<>();
+
+        String[] stringcollection = commitLog.split("\\n\\s*\\n");
+
+        for (String string : stringcollection) {
+
+            String[] words = string.split("\\s+");
+
+            if (words.length > 1 && words[0].equals("Commit")) {
+                strings.add(words[1]);
+            }
+        }
+        return strings;
     }
 }
